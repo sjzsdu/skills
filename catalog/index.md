@@ -1,0 +1,154 @@
+# 技能索引
+
+> 由 `python3 scripts/catalog.py build` 生成，请勿手工编辑。
+
+共 **15** 个技能 · 11 个分类 · 生成于 2026-12-01
+
+## 目录
+
+- [战略与定位](#strategy) · 0 （空缺）
+- [获客与增长](#growth) · 0 （空缺）
+- [销售与客户](#sales) · 0 （空缺）
+- [产品与交付](#product) · 0 （空缺）
+- [设计与交互](#design) · 4
+- [工程与全栈](#engineering) · 3
+- [运维与自动化](#ops) · 0 （空缺）
+- [内容与品牌](#content) · 2
+- [财务与法务](#finance-legal) · 0 （空缺）
+- [知识与文档](#knowledge) · 5
+- [元技能](#meta) · 1
+
+<a id="strategy"></a>
+
+## 战略与定位 · `strategy`
+
+**关注**：决定做什么、卖给谁、凭什么赢
+
+**适用**：商业模式、市场与竞品、定位与差异化、定价策略、季度/年度规划、接不接某个客户或项目
+
+_空缺。这是下一步最该补的分类。_
+
+<a id="growth"></a>
+
+## 获客与增长 · `growth`
+
+**关注**：让目标客户主动找到你
+
+**适用**：内容获客、SEO、冷启动与发布、投放、私域与社群、转介绍与渠道合作、增长实验
+
+_空缺。这是下一步最该补的分类。_
+
+<a id="sales"></a>
+
+## 销售与客户 · `sales`
+
+**关注**：把机会变成回款，把客户变成复购
+
+**适用**：提案与报价、销售话术与异议处理、客户成功与续约、跟进节奏、CRM 与复盘
+
+_空缺。这是下一步最该补的分类。_
+
+<a id="product"></a>
+
+## 产品与交付 · `product`
+
+**关注**：把需求变成可交付的范围、排期与验收标准
+
+**适用**：需求拆解与 PRD、MVP 与范围控制、排期与里程碑、SOP 与质检、外包与供应商管理、上线验收
+
+_空缺。这是下一步最该补的分类。_
+
+<a id="design"></a>
+
+## 设计与交互 · `design`
+
+**关注**：界面、视觉与交互体验的第一版
+
+**适用**：页面与组件设计、视觉风格与主题、海报与静态图、品牌规范、交互流程与原型、可用性走查
+
+| 技能 | 一句话 | 状态 | 来源 |
+| --- | --- | --- | --- |
+| [`algorithmic-art`](../skills/algorithmic-art/SKILL.md) | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, o… | stable | upstream |
+| [`canvas-design`](../skills/canvas-design/SKILL.md) | Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create or… | stable | upstream |
+| [`frontend-design`](../skills/frontend-design/SKILL.md) | Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples incl… | stable | upstream |
+| [`theme-factory`](../skills/theme-factory/SKILL.md) | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact … | stable | upstream |
+
+<a id="engineering"></a>
+
+## 工程与全栈 · `engineering`
+
+**关注**：一个人把东西真的做出来，并且跑得动
+
+**适用**：前后端实现、技术选型与架构、API 与数据模型、MCP/Agent 集成、测试与调试、性能优化
+
+| 技能 | 一句话 | 状态 | 来源 |
+| --- | --- | --- | --- |
+| [`mcp-builder`](../skills/mcp-builder/SKILL.md) | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate extern… | stable | upstream |
+| [`web-artifacts-builder`](../skills/web-artifacts-builder/SKILL.md) | Suite of tools for creating elaborate, multi-component self-contained HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state… | stable | upstream |
+| [`webapp-testing`](../skills/webapp-testing/SKILL.md) | Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser … | stable | upstream |
+
+<a id="ops"></a>
+
+## 运维与自动化 · `ops`
+
+**关注**：让线上跑得稳，让重复劳动消失
+
+**适用**：部署与发布、监控告警与日志、备份与恢复、域名与证书、成本控制、脚本与定时任务、流程自动化
+
+_空缺。这是下一步最该补的分类。_
+
+<a id="content"></a>
+
+## 内容与品牌 · `content`
+
+**关注**：你本人和公司的对外表达
+
+**适用**：长文与短文、视频与播客脚本、社媒与 newsletter、公告与内部沟通、已有素材的二次利用
+
+| 技能 | 一句话 | 状态 | 来源 |
+| --- | --- | --- | --- |
+| [`internal-comms`](../skills/internal-comms/SKILL.md) | A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. The agent should use this skill whenever asked to write some sort of internal… | stable | upstream |
+| [`slack-gif-creator`](../skills/slack-gif-creator/SKILL.md) | Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like "make me a … | stable | upstream |
+
+<a id="finance-legal"></a>
+
+## 财务与法务 · `finance-legal`
+
+**关注**：现金、税务、合同、合规这些不能出错的事
+
+**适用**：报价与发票、现金流与预算、税务申报、合同与条款、隐私政策与合规、版权与许可
+
+_空缺。这是下一步最该补的分类。_
+
+<a id="knowledge"></a>
+
+## 知识与文档 · `knowledge`
+
+**关注**：把一次性的经验沉淀成可复用资产
+
+**适用**：文档/表格/演示/PDF 处理、研究与调研、会议纪要与复盘、SOP 库与第二大脑、资料归档
+
+| 技能 | 一句话 | 状态 | 来源 |
+| --- | --- | --- | --- |
+| [`doc-coauthoring`](../skills/doc-coauthoring/SKILL.md) | Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This wo… | stable | upstream |
+| [`docx`](../skills/docx/SKILL.md) | Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. When the agent needs to work with professional documen… | stable | upstream |
+| [`pdf`](../skills/pdf/SKILL.md) | Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When the agent needs to fill in a PDF form or programmatical… | stable | upstream |
+| [`pptx`](../skills/pptx/SKILL.md) | Presentation creation, editing, and analysis. When the agent needs to work with presentations (.pptx files) for: (1) Creating new presentations, (2) Modifying or editing content, (3) Working with lay… | stable | upstream |
+| [`xlsx`](../skills/xlsx/SKILL.md) | Comprehensive spreadsheet creation, editing, and analysis with support for formulas, formatting, data analysis, and visualization. When the agent needs to work with spreadsheets (.xlsx, .xlsm, .csv, … | stable | upstream |
+
+<a id="meta"></a>
+
+## 元技能 · `meta`
+
+**关注**：让技能本身更好用
+
+**适用**：创建与打磨技能、评审技能质量、设计可复用工作流、提示词与评测、技能库维护
+
+| 技能 | 一句话 | 状态 | 来源 |
+| --- | --- | --- | --- |
+| [`skill-creator`](../skills/skill-creator/SKILL.md) | Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends the agent's capabilities with specialized knowledge, wo… | stable | upstream |
+
+## 收录标准
+
+相关性 3 · 可执行 2 · 可验证 2 · 复用性 2 · 成本 1，满分 10，≥4 收录。
+判断细则见根目录 `SKILL.md`。

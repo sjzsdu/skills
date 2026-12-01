@@ -1,63 +1,134 @@
 # AGENTS
 
+这个仓库是**一人公司（OPC）负责人的技能库 + 管理者**，工具无关：技能遵循 [Agent Skills 规范](spec/agent-skills-spec.md)，不依赖任何厂商私有的插件清单或运行时。
+
+- 先读根目录 `SKILL.md`：它定义了这个库的定位、收录标准、metadata 规范和维护流程。
+- 技能实体在 `skills/<name>/SKILL.md`，分类定义在 `catalog/taxonomy.yaml`（唯一事实来源），索引在 `catalog/index.md`。
+- 下面的技能清单由 `./bin/opc build` 生成，**不要手工编辑**。
+- 新增/收录技能、改分类、改任何 frontmatter 之后，必须运行 `./bin/opc build` 并让它通过校验。
+- 日常先查再答：`./bin/opc search <关键词>` 找技能，`./bin/opc stats` 看分类空缺；不要凭印象说「库里有/没有」。
+
 <skills_system priority="1">
 
 ## Available Skills
 
-<!-- SKILLS_TABLE_START -->
-<usage>
-When users ask you to perform tasks, check if any of the available skills below can help complete the task more effectively. Skills provide specialized capabilities and domain knowledge.
-
-How to use skills:
-- Invoke: Bash("openskills read <skill-name>")
-- The skill content will load with detailed instructions on how to complete the task
-- Base directory provided in output for resolving bundled resources (references/, scripts/, assets/)
-
-Usage notes:
-- Only use skills listed in <available_skills> below
-- Do not invoke a skill that is already loaded in your context
-- Each skill invocation is stateless
-</usage>
-
+<!-- SKILLS:START -->
 <available_skills>
+
+<skill>
+<name>algorithmic-art</name>
+<description>Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to av…</description>
+<category>design</category>
+<location>project</location>
+</skill>
 
 <skill>
 <name>canvas-design</name>
 <description>Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.</description>
+<category>design</category>
 <location>project</location>
 </skill>
 
 <skill>
 <name>frontend-design</name>
-<description>Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautifying any web UI). Generates creative, polished code and UI design that avoids generic AI aesthetics.</description>
+<description>Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautif…</description>
+<category>design</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>theme-factory</name>
+<description>Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.</description>
+<category>design</category>
 <location>project</location>
 </skill>
 
 <skill>
 <name>mcp-builder</name>
 <description>Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).</description>
-<location>project</location>
-</skill>
-
-<skill>
-<name>skill-creator</name>
-<description>Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.</description>
-<location>project</location>
-</skill>
-
-<skill>
-<name>template</name>
-<description>Replace with description of the skill and when Claude should use it.</description>
+<category>engineering</category>
 <location>project</location>
 </skill>
 
 <skill>
 <name>web-artifacts-builder</name>
-<description>Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.</description>
+<description>Suite of tools for creating elaborate, multi-component self-contained HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.</description>
+<category>engineering</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>webapp-testing</name>
+<description>Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.</description>
+<category>engineering</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>internal-comms</name>
+<description>A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. The agent should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident…</description>
+<category>content</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>slack-gif-creator</name>
+<description>Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like "make me a GIF of X doing Y for Slack.</description>
+<category>content</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>doc-coauthoring</name>
+<description>Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the do…</description>
+<category>knowledge</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>docx</name>
+<description>Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. When the agent needs to work with professional documents (.docx files) for: (1) Creating new documents, (2) Modifying or editing content, (3) Working with…</description>
+<category>knowledge</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>pdf</name>
+<description>Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When the agent needs to fill in a PDF form or programmatically process, generate, or analyze PDF documents at scale.</description>
+<category>knowledge</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>pptx</name>
+<description>Presentation creation, editing, and analysis. When the agent needs to work with presentations (.pptx files) for: (1) Creating new presentations, (2) Modifying or editing content, (3) Working with layouts, (4) Adding comments or speaker notes, or any other presentation tasks</description>
+<category>knowledge</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>xlsx</name>
+<description>Comprehensive spreadsheet creation, editing, and analysis with support for formulas, formatting, data analysis, and visualization. When the agent needs to work with spreadsheets (.xlsx, .xlsm, .csv, .tsv, etc) for: (1) Creating new spreadsheets with formulas and formatting, (2) Reading or analyzing…</description>
+<category>knowledge</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>skill-creator</name>
+<description>Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends the agent's capabilities with specialized knowledge, workflows, or tool integrations.</description>
+<category>meta</category>
 <location>project</location>
 </skill>
 
 </available_skills>
-<!-- SKILLS_TABLE_END -->
+<!-- SKILLS:END -->
 
 </skills_system>
+
+## 硬性规则
+
+1. 一个技能只有一个 `category`，必须是 `catalog/taxonomy.yaml` 里的 id；跨领域信息写进 `tags`。
+2. `skills/<name>/` 目录名必须与 frontmatter 的 `name` 完全一致（kebab-case）。
+3. 收录他人技能必须保留原许可证与署名，并填 `source: upstream | community` 与 `license`（SPDX 标识）；许可证全文归档到 `THIRD_PARTY_NOTICES.md`，或作为 `LICENSE.txt` 随技能目录保留。
+4. 不手写 `catalog/index.md` 与本文件的技能清单——一律由脚本生成。
+5. 技能的 description 写「做什么 + 什么时候用」，不要写营销话术。

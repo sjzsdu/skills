@@ -1,0 +1,5 @@
+#!/bin/sh
+# OPC Skills 命令行入口，等价于 python3 scripts/catalog.py
+# 用法：./bin/opc <list|search|show|install|new|check|build|stats> [参数]
+set -e
+exec python3 "$(dirname "$0")/../scripts/catalog.py" "$@"
