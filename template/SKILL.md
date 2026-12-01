@@ -1,6 +1,45 @@
 ---
-name: template-skill
-description: Replace with description of the skill and when Claude should use it.
+name: skill-name
+description: 一句话说清「做什么」+「什么时候用」。把触发场景写具体（用户会怎么开口、涉及哪些文件或交付物），agent 靠这句话决定是否加载它。
+category: strategy
+tags: [tag-one, tag-two]
+status: draft
+source: self
+license: MIT
 ---
 
-# Insert instructions below
+# 技能名称
+
+## 何时使用
+
+- 场景 A：……
+- 场景 B：……
+- 不要用于：……（写清边界，防止误触发）
+
+## 输入
+
+需要用户提供或自己获取的信息。缺什么就明确问一句，不要假设。
+
+## 工作流程
+
+1. 第一步（可执行的动词开头）
+2. 第二步
+3. 第三步
+
+分支写清楚：如果……则……。
+
+## 输出
+
+交付物的形态：文件路径、格式、结构、必须包含的字段。能给出模板就给出模板。
+
+## 检查清单
+
+- [ ] 结果可以被用户直接使用，不需要二次加工
+- [ ] 关键数字/引用有来源
+- [ ] 没有超出范围地修改用户的其他内容
+
+## 参考资源
+
+- `references/`：放长文档、查表、行业数据
+- `scripts/`：放能确定性执行的脚本（优先脚本，少让模型自由发挥）
+- `assets/`：模板、字体、图片
