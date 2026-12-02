@@ -46,7 +46,7 @@ The following 10 themes are available, each showcased in `theme-showcase.pdf`:
 
 ## Theme Details
 
-Each theme is defined in the `themes/` directory with complete specifications including:
+Each theme is defined in the `assets/themes/` directory with complete specifications including:
 - Cohesive color palette with hex codes
 - Complementary font pairings for headers and body text
 - Distinct visual identity suitable for different contexts and audiences
@@ -54,7 +54,7 @@ Each theme is defined in the `themes/` directory with complete specifications in
 ## Application Process
 
 After a preferred theme is selected:
-1. Read the corresponding theme file from the `themes/` directory
+1. Read the corresponding theme file from the `assets/themes/` directory
 2. Apply the specified colors and fonts consistently throughout the deck
 3. Ensure proper contrast and readability
 4. Maintain the theme's visual identity across all slides

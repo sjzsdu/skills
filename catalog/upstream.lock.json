@@ -1,0 +1,176 @@
+{
+  "checked_at": "2026-12-01",
+  "skills": {
+    "algorithmic-art": {
+      "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+      "commit_date": "2026-04-20T21:38:16Z",
+      "local_sha": "9957ac6e982520e9",
+      "path": "skills/algorithmic-art",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "canvas-design": {
+      "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+      "commit_date": "2026-04-20T21:38:16Z",
+      "local_sha": "d335beb7a6a27ce6",
+      "path": "skills/canvas-design",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "create-prd": {
+      "commit": "6058e29d604cb50a0650263ef6c52fb8492322e8",
+      "commit_date": "2026-10-09T15:36:17Z",
+      "local_sha": "36878ce1e4dfa72f",
+      "path": "pm-execution/skills/create-prd",
+      "ref": "main",
+      "repo": "phuryn/pm-skills",
+      "synced_at": "2026-12-01"
+    },
+    "doc-coauthoring": {
+      "commit": "00756142ab04c82a447693cf373c4e0c554d1005",
+      "commit_date": "2025-12-04T17:01:46Z",
+      "local_sha": "5fab0f995f1147d4",
+      "path": "skills/doc-coauthoring",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "docx": {
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit_date": "2026-11-16T14:22:47Z",
+      "local_sha": "7bfedd662173d844",
+      "path": "skills/docx",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "ego-browser": {
+      "commit": "e8c79cf73a470b9e7daa545f0669fc449f09a2df",
+      "commit_date": "2026-11-04T08:51:45Z",
+      "local_sha": "a187a67af9e407eb",
+      "path": "skills/ego-browser",
+      "ref": "main",
+      "repo": "citrolabs/ego-lite",
+      "synced_at": "2026-12-01"
+    },
+    "frontend-design": {
+      "commit": "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
+      "commit_date": "2026-09-03T16:37:13Z",
+      "local_sha": "36f67b1c78ffb735",
+      "path": "skills/frontend-design",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "internal-comms": {
+      "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+      "commit_date": "2026-04-20T21:38:16Z",
+      "local_sha": "b0be7f4ba9d9dcc0",
+      "path": "skills/internal-comms",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "launch": {
+      "commit": "a22c6c2434b97d7093f03209a620a40abe18802e",
+      "commit_date": "2026-11-11T18:22:27Z",
+      "local_sha": "24d18f734ae6dcef",
+      "path": "skills/launch",
+      "ref": "main",
+      "repo": "coreyhaines31/marketingskills",
+      "synced_at": "2026-12-01"
+    },
+    "mcp-builder": {
+      "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+      "commit_date": "2026-10-28T19:20:38Z",
+      "local_sha": "9296629d94c8125f",
+      "path": "skills/mcp-builder",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "pdf": {
+      "commit": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+      "commit_date": "2026-11-14T15:16:42Z",
+      "local_sha": "44b6bce738dc2e6e",
+      "path": "skills/pdf",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "pptx": {
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit_date": "2026-11-16T14:22:47Z",
+      "local_sha": "f60552bc7b35efe9",
+      "path": "skills/pptx",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "skill-creator": {
+      "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+      "commit_date": "2026-04-20T21:38:16Z",
+      "local_sha": "e351b3fa2882d9ce",
+      "path": "skills/skill-creator",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "slack-gif-creator": {
+      "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+      "commit_date": "2026-04-20T21:38:16Z",
+      "local_sha": "88ee561e09e8a03d",
+      "path": "skills/slack-gif-creator",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "theme-factory": {
+      "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+      "commit_date": "2026-04-20T21:38:16Z",
+      "local_sha": "6491e4f0c66b2ee9",
+      "path": "skills/theme-factory",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "value-proposition": {
+      "commit": "a372bee16dc2275e26078ca70a2eb7614ea316f7",
+      "commit_date": "2026-03-03T07:38:42Z",
+      "local_sha": "d6446f1f9109d15b",
+      "path": "pm-product-strategy/skills/value-proposition",
+      "ref": "main",
+      "repo": "phuryn/pm-skills",
+      "synced_at": "2026-12-01"
+    },
+    "web-artifacts-builder": {
+      "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+      "commit_date": "2026-04-20T21:38:16Z",
+      "local_sha": "d10881d47ff833be",
+      "path": "skills/web-artifacts-builder",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "webapp-testing": {
+      "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+      "commit_date": "2026-04-20T21:38:16Z",
+      "local_sha": "578b6ba8893532c8",
+      "path": "skills/webapp-testing",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "xlsx": {
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit_date": "2026-11-16T14:22:47Z",
+      "local_sha": "49a309d2fa89f5cc",
+      "path": "skills/xlsx",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    }
+  }
+}

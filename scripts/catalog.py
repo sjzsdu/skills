@@ -7,6 +7,8 @@
     opc show <技能名>                                            查看单个技能的全貌
     opc install <技能名...> | --all [--dest 目录] [--dry-run]     链接进 agent 技能目录
     opc new <分类> <名称>                                        新建技能骨架
+    opc sources [--json]                                         列出外来技能的上游登记与同步基线
+    opc sync [--check] [--record] [--json]                       检查上游是否有更新 / 记录新基线
     opc check                                                    校验元数据与分类
     opc build                                                    校验并重建索引 / AGENTS.md 清单
     opc stats                                                    各分类数量与空缺
@@ -15,9 +17,14 @@
 """
 
 import argparse
+import hashlib
 import json
+import os
 import re
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -28,6 +35,8 @@ TAXONOMY = CATALOG_DIR / "taxonomy.yaml"
 INDEX = CATALOG_DIR / "index.md"
 AGENTS = ROOT / "AGENTS.md"
 TEMPLATE = ROOT / "template" / "SKILL.md"
+UPSTREAM = CATALOG_DIR / "upstream.yaml"
+LOCK = CATALOG_DIR / "upstream.lock.json"
 
 REQUIRED_FIELDS = ("name", "description", "category", "status", "source")
 STATUSES = {"draft", "beta", "stable", "deprecated"}
@@ -194,6 +203,55 @@ def validate():
         if status == "deprecated":
             warnings.append(f"{d}: 已标记 deprecated，确认无引用后可删除目录")
 
+    # 外来技能必须有上游登记，登记过的技能必须存在——否则无从检查更新
+    try:
+        upstream = load_upstream()
+    except OSError as exc:
+        errors.append(f"catalog/upstream.yaml 读取失败：{exc}")
+        upstream = []
+    registered, seen = {}, set()
+    for rec in upstream:
+        name = rec.get("skill", "")
+        if not name:
+            errors.append("upstream.yaml: 有一条登记缺少 skill 字段")
+            continue
+        if name in seen:
+            errors.append(f"upstream.yaml: '{name}' 重复登记")
+        seen.add(name)
+        registered[name] = rec
+        if not (SKILLS_DIR / name).is_dir():
+            errors.append(f"upstream.yaml: 登记的 '{name}' 在 skills/ 下不存在")
+        for f in ("repo", "path"):
+            if not rec.get(f):
+                errors.append(f"upstream.yaml: '{name}' 缺少 {f}")
+    for s in skills:
+        if s["has_file"] and field(s, "source") in ("upstream", "community"):
+            if s["dir"] not in registered:
+                warnings.append(
+                    f"{s['dir']}: 外来技能未在 catalog/upstream.yaml 登记，无法检查上游更新"
+                )
+
+    # 附件目录规范：只允许 scripts/ references/ assets/，外加自带的工具链目录
+    std_dirs = {"scripts", "references", "assets"}
+    tool_dirs = {"ooxml", "core"}
+    keep_files = {"SKILL.md", "LICENSE.txt", "LICENSE", "requirements.txt"}
+    for s in skills:
+        if not s["has_file"]:
+            continue
+        for p in sorted(s["path"].iterdir()):
+            if p.name.startswith(".") or p.name in keep_files:
+                continue
+            if p.is_dir() and p.name in std_dirs | tool_dirs:
+                continue
+            if p.is_dir():
+                warnings.append(
+                    f"{s['dir']}/{p.name}: 非标准附件目录（统一用 scripts/、references/、assets/）"
+                )
+            elif p.suffix.lower() in (".md", ".py", ".js", ".json", ".txt"):
+                warnings.append(
+                    f"{s['dir']}/{p.name}: 散落文件，应放进 references/ 或 scripts/"
+                )
+
     return skills, cats, errors, warnings
 
 
@@ -281,6 +339,11 @@ def cmd_show(args):
     print(f"许可  {rec['license'] or '-'}")
     print(f"标签  {', '.join(rec['tags']) or '-'}")
     print(f"路径  {rec['path']}")
+    up = next((r for r in load_upstream() if r.get("skill") == s["dir"]), None)
+    if up:
+        print(f"上游  {up.get('repo')} · {up.get('path')} @ {up.get('ref', 'main')}")
+        base = load_lock()["skills"].get(s["dir"], {})
+        print(f"基线  {base.get('commit', '未记录')[:12] or '未记录'}（{base.get('synced_at', '-')}）")
     extras = sorted(p.name for p in s["path"].iterdir() if p.name != "SKILL.md")
     print(f"附件  {', '.join(extras) or '-'}")
     print(f"\n{rec['description']}")
@@ -321,6 +384,184 @@ def cmd_install(args):
         done += 1
     print(f"\n{done} 个技能{'将' if args.dry_run else '已'}就位（目标目录原有内容不会被覆盖）。")
     return 0
+
+
+# --------------------------------------------------------------------------- 上游来源
+
+
+def load_upstream():
+    """解析 catalog/upstream.yaml：每个外来技能一条登记。"""
+    if not UPSTREAM.is_file():
+        return []
+    recs, cur = [], None
+    for raw in read(UPSTREAM).splitlines():
+        line = raw.rstrip()
+        if not line.strip() or line.strip().startswith("#"):
+            continue
+        m = re.match(r"\s*-\s*(?:skill|id):\s*(.+)$", line)
+        if m:
+            cur = {"skill": m.group(1).strip().strip('"').strip("'")}
+            recs.append(cur)
+            continue
+        m = re.match(r"\s+(skill|repo|ref|path|license|notice|note):\s*(.+)$", line)
+        if m and cur is not None:
+            cur[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+    return recs
+
+
+def load_lock():
+    """读取同步基线（生成物）。缺失或损坏时返回空基线。"""
+    empty = {"checked_at": "", "skills": {}}
+    if not LOCK.is_file():
+        return empty
+    try:
+        data = json.loads(read(LOCK))
+    except json.JSONDecodeError:
+        return empty
+    data.setdefault("checked_at", "")
+    data.setdefault("skills", {})
+    return data
+
+
+def save_lock(lock):
+    LOCK.write_text(
+        json.dumps(lock, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def dir_sha(path):
+    """技能目录的内容指纹：本地改过就能看出来。"""
+    digest = hashlib.sha256()
+    for p in sorted(path.rglob("*")):
+        if p.is_file():
+            digest.update(str(p.relative_to(path)).encode("utf-8"))
+            digest.update(p.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def gh_latest_commit(repo, path, ref="main"):
+    """取上游某路径最近一次提交，返回 (sha, date)。"""
+    url = "https://api.github.com/repos/{}/commits?path={}&sha={}&per_page=1".format(
+        repo, urllib.parse.quote(path), urllib.parse.quote(ref or "main")
+    )
+    headers = {"User-Agent": "opc-skills-manager", "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if not data:
+        raise RuntimeError("上游路径下没有提交记录")
+    return data[0]["sha"], data[0]["commit"]["committer"]["date"]
+
+
+def cmd_sources(args):
+    skills, _, _, _ = validate()
+    upstream = load_upstream()
+    base = load_lock()["skills"]
+    by_name = {s["dir"]: s for s in skills if s["has_file"]}
+
+    if args.json:
+        print(json.dumps({"upstream": upstream, "baseline": base}, ensure_ascii=False, indent=2))
+        return 0
+    if not upstream:
+        print("还没有登记任何上游来源。在 catalog/upstream.yaml 里加一条，再跑 opc sync --record。")
+        return 1
+
+    groups = {}
+    for rec in upstream:
+        groups.setdefault(rec.get("repo", "?"), []).append(rec)
+    for repo, recs in groups.items():
+        print(f"\n{repo} @ {recs[0].get('ref', 'main')}  ·  {len(recs)} 个技能")
+        for rec in recs:
+            name = rec.get("skill", "")
+            state = base.get(name, {})
+            mark = state.get("commit", "")[:12] or "未记录基线"
+            drift = ""
+            if state.get("local_sha") and name in by_name:
+                drift = " · 本地已改动" if dir_sha(by_name[name]["path"]) != state["local_sha"] else ""
+            print(f"  {name:<24}{rec.get('license', '-'):<14}{mark}{drift}")
+            print(f"    {rec.get('path', '-')}")
+
+    own = [s["dir"] for s in skills if s["has_file"] and field(s, "source") == "self"]
+    print(f"\n外来 {len(upstream)} 个 · 自有 {len(own)} 个")
+    print("用 opc sync --check 查有没有更新。")
+    return 0
+
+
+def cmd_sync(args):
+    skills, _, _, _ = validate()
+    upstream = load_upstream()
+    if not upstream:
+        print("catalog/upstream.yaml 里没有登记来源，无从检查。")
+        return 1
+    by_name = {s["dir"]: s for s in skills if s["has_file"]}
+    lock = load_lock()
+    base = lock["skills"]
+    today = date.today().isoformat()
+
+    changed, fresh, same, failed = [], [], [], []
+    for rec in upstream:
+        name = rec.get("skill", "")
+        try:
+            sha, when = gh_latest_commit(
+                rec["repo"], rec.get("path", name), rec.get("ref", "main")
+            )
+        except (urllib.error.URLError, RuntimeError, KeyError, ValueError, OSError) as exc:
+            failed.append((name, str(exc)))
+            continue
+        old = (base.get(name) or {}).get("commit", "")
+        if not old:
+            fresh.append((name, sha, when))
+        elif old != sha:
+            changed.append((name, old, sha, when))
+        else:
+            same.append(name)
+        base[name] = {
+            "repo": rec["repo"],
+            "path": rec.get("path", name),
+            "ref": rec.get("ref", "main"),
+            "commit": sha,
+            "commit_date": when,
+            "local_sha": dir_sha(by_name[name]["path"]) if name in by_name else "",
+            "synced_at": today if (args.record or not old) else (base.get(name) or {}).get("synced_at", today),
+        }
+
+    if args.json:
+        print(
+            json.dumps(
+                {"changed": changed, "fresh": fresh, "same": same, "failed": failed},
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+    else:
+        for name, old, new, when in changed:
+            rec = next(r for r in upstream if r.get("skill") == name)
+            print(f"  有更新  {name:<22}{old[:12]} → {new[:12]}  ({when[:10]})")
+            print(f"          https://github.com/{rec['repo']}/commits/{rec.get('ref', 'main')}/{rec.get('path', name)}")
+        for name, sha, when in fresh:
+            print(f"  新基线  {name:<22}{sha[:12]}  ({when[:10]})")
+        for name, err in failed:
+            print(f"  取不到  {name:<22}{err}")
+        if failed and any("403" in err or "rate limit" in err for _, err in failed):
+            print("          GitHub 匿名 API 每小时 60 次；设 GITHUB_TOKEN 环境变量可提到 5000 次。")
+        print(
+            f"\n有更新 {len(changed)} · 无变化 {len(same)} · 待建基线 {len(fresh)} · 取不到 {len(failed)}"
+        )
+        if args.record:
+            print("已写入 catalog/upstream.lock.json（下次检查以上面的提交为基线）。")
+        elif changed or fresh:
+            print("看完 diff、同步完内容后跑 opc sync --record 更新基线。")
+
+    if args.record:
+        lock["skills"] = base
+        lock["checked_at"] = today
+        save_lock(lock)
+        return 0
+    return 1 if (changed or fresh or failed) else 0
 
 
 # --------------------------------------------------------------------------- 生成
@@ -531,6 +772,16 @@ def main():
     p_install.add_argument("--dest", default=str(Path.home() / ".agents" / "skills"))
     p_install.add_argument("--dry-run", action="store_true")
     p_install.set_defaults(func=cmd_install)
+
+    p_sources = sub.add_parser("sources", help="列出上游来源与同步基线")
+    p_sources.add_argument("--json", action="store_true")
+    p_sources.set_defaults(func=cmd_sources)
+
+    p_sync = sub.add_parser("sync", help="检查上游更新，或记录新基线")
+    p_sync.add_argument("--check", action="store_true", help="只检查（默认行为）")
+    p_sync.add_argument("--record", action="store_true", help="把当前上游提交记为基线")
+    p_sync.add_argument("--json", action="store_true")
+    p_sync.set_defaults(func=cmd_sync)
 
     p_new = sub.add_parser("new", help="新建技能骨架")
     p_new.add_argument("category")

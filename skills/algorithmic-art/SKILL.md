@@ -110,7 +110,7 @@ With the philosophy AND conceptual framework established, express it through cod
 
 **CRITICAL: BEFORE writing any HTML:**
 
-1. **Read** `templates/viewer.html` using the Read tool
+1. **Read** `assets/templates/viewer.html` using the Read tool
 2. **Study** the exact structure, styling, and built-in template styling
 3. **Use that file as the LITERAL STARTING POINT** - not just inspiration
 4. **Keep all FIXED sections exactly as shown** (header, sidebar structure, built-in colors/fonts, seed controls, action buttons)
@@ -216,7 +216,7 @@ function draw() {
 
 Output:
 1. **Algorithmic Philosophy** - As markdown or text explaining the generative aesthetic
-2. **Single HTML Artifact** - Self-contained interactive generative art built from `templates/viewer.html` (see STEP 0 and next section)
+2. **Single HTML Artifact** - Self-contained interactive generative art built from `assets/templates/viewer.html` (see STEP 0 and next section)
 
 The HTML artifact contains everything: p5.js (from CDN), the algorithm, parameter controls, and UI - all in one file that works immediately as a self-contained HTML file in any browser. Start from the template file, not from scratch.
 
@@ -224,13 +224,13 @@ The HTML artifact contains everything: p5.js (from CDN), the algorithm, paramete
 
 ## INTERACTIVE ARTIFACT CREATION
 
-**REMINDER: `templates/viewer.html` should have already been read (see STEP 0). Use that file as the starting point.**
+**REMINDER: `assets/templates/viewer.html` should have already been read (see STEP 0). Use that file as the starting point.**
 
 To allow exploration of the generative art, create a single, self-contained HTML artifact. Ensure this artifact works immediately in any browser - no setup required. Embed everything inline.
 
 ### CRITICAL: WHAT'S FIXED VS VARIABLE
 
-The `templates/viewer.html` file is the foundation. It contains the exact structure and styling needed.
+The `assets/templates/viewer.html` file is the foundation. It contains the exact structure and styling needed.
 
 **FIXED (always include exactly as shown):**
 - Layout structure (header, sidebar, main canvas area)
@@ -391,13 +391,13 @@ To achieve the best results, trust creativity and let the philosophy guide the i
 
 This skill includes helpful templates and documentation:
 
-- **templates/viewer.html**: REQUIRED STARTING POINT for all HTML artifacts.
+- **assets/templates/viewer.html**: REQUIRED STARTING POINT for all HTML artifacts.
   - This is the foundation - contains the exact structure and built-in template styling
   - **Keep unchanged**: Layout structure, sidebar organization, built-in colors/fonts, seed controls, action buttons
   - **Replace**: The p5.js algorithm, parameter definitions, and UI controls in Parameters section
   - The extensive comments in the file mark exactly what to keep vs replace
 
-- **templates/generator_template.js**: Reference for p5.js best practices and code structure principles.
+- **assets/templates/generator_template.js**: Reference for p5.js best practices and code structure principles.
   - Shows how to organize parameters, use seeded randomness, structure classes
   - NOT a pattern menu - use these principles to build unique algorithms
   - Embed algorithms inline in the HTML artifact (don't create separate .js files)

@@ -16,6 +16,27 @@
 <available_skills>
 
 <skill>
+<name>value-proposition</name>
+<description>用 6 段 JTBD 模板写清价值主张——Who / Why / What before / How / What after / Alternatives，最后收敛成 1–2 句价值主张陈述和一句定位陈述。当用户要写价值主张、想讲清客户为什么选你而不是替代方案、做定位与差异化分析、或者要一版能直接放进落地页和销售话术的主文案时使用。</description>
+<category>strategy</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>launch</name>
+<description>规划产品或功能的发布：判断够不够格发布、什么时候宣布、怎么被看见。覆盖 Product Hunt、beta 与 early access、waitlist、发布检查清单、changelog 与更新公告、发布后的持续运营。当用户要做发布计划、问「这东西能不能发了」、准备发布素材、或者要把已上线的改动变成一次公告时使用。</description>
+<category>growth</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>create-prd</name>
+<description>写一份 1–2 页、能直接拍板的 PRD，8 段结构：摘要、背景、目标与关键结果、市场细分、价值主张（6 段 JTBD）、方案、发布范围。也用来评审已有 PRD 的漏洞。当用户要写 PRD、把需求整理成规格、定义第一版范围、或者问「这个需求该不该做、先做什么」时使用。</description>
+<category>product</category>
+<location>project</location>
+</skill>
+
+<skill>
 <name>algorithmic-art</name>
 <description>Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to av…</description>
 <category>design</category>
@@ -40,6 +61,13 @@
 <name>theme-factory</name>
 <description>Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.</description>
 <category>design</category>
+<location>project</location>
+</skill>
+
+<skill>
+<name>ego-browser</name>
+<description>需要浏览器时优先用它：打开和操作网站、填表、点按钮、截图、抽取页面数据、登录，以及其他浏览器自动化；也用于 Web 应用测试、dogfooding、QA、bug 排查和体验评审。ego-browser（ego lite）是同时面向人和 Agent 的 Chromium 浏览器，Agent 在独立的 Space 里干活，能复用用户已登录的站点与个人上下文，也不会抢占用户的标签页。依赖本机安装 ego lite 应用。</description>
+<category>engineering</category>
 <location>project</location>
 </skill>
 
@@ -130,5 +158,7 @@
 1. 一个技能只有一个 `category`，必须是 `catalog/taxonomy.yaml` 里的 id；跨领域信息写进 `tags`。
 2. `skills/<name>/` 目录名必须与 frontmatter 的 `name` 完全一致（kebab-case）。
 3. 收录他人技能必须保留原许可证与署名，并填 `source: upstream | community` 与 `license`（SPDX 标识）；许可证全文归档到 `THIRD_PARTY_NOTICES.md`，或作为 `LICENSE.txt` 随技能目录保留。
+4. 每个外来技能都要在 `catalog/upstream.yaml` 登记 `repo` / `ref` / `path`，并用 `./bin/opc sync --record` 建立同步基线；否则 `check` 会提醒，也查不到上游更新。
+5. 技能目录里只放四类东西：`SKILL.md`、`scripts/`、`references/`、`assets/`。散在根目录的 `.md` / `.py` 会被 `check` 提示归位；自带的工具链目录（如 `ooxml/`）与 Python 包（如 `core/`）保留原名并在 SKILL.md 里说明。
 4. 不手写 `catalog/index.md` 与本文件的技能清单——一律由脚本生成。
 5. 技能的 description 写「做什么 + 什么时候用」，不要写营销话术。
