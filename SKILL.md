@@ -36,7 +36,8 @@ license: MIT
 3. **改**：不合本库规范的先改造——中文化关键说明、补齐 frontmatter、删掉与本库无关的平台绑定。
 4. **落**：`./bin/opc new <category> <name>` 建骨架，再把内容并进去（保持原有 license 与来源声明）。
 5. **记**：frontmatter 里 `source: upstream`（他人）/ `community`（社区），`license` 必须填。许可证不明确的技能不收录。
-6. **验**：`./bin/opc build`，索引与 AGENTS.md 清单一起刷新。
+6. **登**：在 `catalog/upstream.yaml` 记一条（`repo` / `ref` / `path` / `license`），再跑 `./bin/opc sync --record` 建立同步基线。没登记的技能 `check` 会提醒，也查不到上游更新。
+7. **验**：`./bin/opc build`，索引与 AGENTS.md 清单一起刷新。
 
 ## 三、把一段流程做成技能
 
@@ -87,6 +88,8 @@ skills/<name>/scripts/      确定性执行的文件
 skills/<name>/references/   长文档、查表、行业数据
 skills/<name>/assets/       模板、字体、图片
 catalog/taxonomy.yaml       分类定义（人工维护，唯一事实来源）
+catalog/upstream.yaml       上游来源登记（人工维护，外来技能必登记）
+catalog/upstream.lock.json  同步基线（生成，勿手改）
 catalog/index.md            索引（生成，勿手改）
 bin/opc                     CLI 入口
 scripts/catalog.py          CLI 实现：校验 / 索引 / 搜索 / 安装 / 脚手架
@@ -110,11 +113,20 @@ THIRD_PARTY_NOTICES.md      第三方材料与各技能许可证归档（Apache 
 ./bin/opc build                         # 校验通过后重建 index.md / AGENTS.md 清单
 ```
 
+再加上「技能从哪来」这一组：
+
+```bash
+./bin/opc sources                       # 外来技能的上游、许可证、基线、本地是否改动过
+./bin/opc sync --check                  # 问上游有没有新提交（有更新退出码 1）
+./bin/opc sync --record                 # 同步完内容后把当前上游提交记为基线
+```
+
 回答「这个能力库里有没有」时，先跑 `opc search`，再跑 `opc stats` 看分类空缺，不要凭印象回答。
 
 ## 八、维护节奏
 
 - **每次改动后**：`build`。索引与索引不一致的库等于没有管理。
+- **每月**：`sync --check` 看外来技能的上游有没有新版本。有更新就先看 diff 再决定要不要跟进——我们的 frontmatter 和部分措辞是改过的，直接覆盖会丢本地改造。跟进完跑 `sync --record`。
 - **每月**：把 `status: stable` 但三个月没被加载过的技能降级或删除。
 - **每季**：检查空缺分类（taxonomy 里 `priority: core` 且数量为 0 的），这是库下一步最该补的地方。
 

@@ -1,0 +1,126 @@
+# 上游来源登记表：每个外来技能「这一份是从哪来的、按什么许可证」
+#
+# 只登记 source: upstream | community 的技能；自有技能（source: self）不进这张表。
+# 本文件是**人工维护的声明**。机器记录的基线（上游提交 sha、本地内容指纹、同步时间）
+# 在 catalog/upstream.lock.json，由 ./bin/opc sync --record 写入，不要手改。
+#
+# 字段：
+#   skill   本库技能目录名，必须与 skills/<name> 一致
+#   repo    GitHub 仓库，owner/name
+#   ref     跟踪的分支或标签
+#   path    该技能在仓库里的目录
+#   license 上游许可证（SPDX 标识；专有写 Proprietary，不明写 unspecified）
+#   note    备注（可选）
+#
+# 检查更新：./bin/opc sync --check    看完 diff 同步完内容：./bin/opc sync --record
+
+sources:
+  # ---- anthropics/skills：官方参考集 ----------------------------------------
+  - skill: algorithmic-art
+    repo: anthropics/skills
+    ref: main
+    path: skills/algorithmic-art
+    license: Apache-2.0
+  - skill: canvas-design
+    repo: anthropics/skills
+    ref: main
+    path: skills/canvas-design
+    license: Apache-2.0
+  - skill: doc-coauthoring
+    repo: anthropics/skills
+    ref: main
+    path: skills/doc-coauthoring
+    license: unspecified
+    note: 上游未附独立许可证文件，原 frontmatter 亦为 unspecified，再分发前需确认
+  - skill: docx
+    repo: anthropics/skills
+    ref: main
+    path: skills/docx
+    license: Proprietary
+    note: 上游 LICENSE.txt 条款限制在 Anthropic 服务内使用，不再分发
+  - skill: frontend-design
+    repo: anthropics/skills
+    ref: main
+    path: skills/frontend-design
+    license: Apache-2.0
+  - skill: internal-comms
+    repo: anthropics/skills
+    ref: main
+    path: skills/internal-comms
+    license: Apache-2.0
+  - skill: mcp-builder
+    repo: anthropics/skills
+    ref: main
+    path: skills/mcp-builder
+    license: Apache-2.0
+  - skill: pdf
+    repo: anthropics/skills
+    ref: main
+    path: skills/pdf
+    license: Proprietary
+    note: 上游 LICENSE.txt 条款限制在 Anthropic 服务内使用，不再分发
+  - skill: pptx
+    repo: anthropics/skills
+    ref: main
+    path: skills/pptx
+    license: Proprietary
+    note: 上游 LICENSE.txt 条款限制在 Anthropic 服务内使用，不再分发
+  - skill: skill-creator
+    repo: anthropics/skills
+    ref: main
+    path: skills/skill-creator
+    license: Apache-2.0
+  - skill: slack-gif-creator
+    repo: anthropics/skills
+    ref: main
+    path: skills/slack-gif-creator
+    license: Apache-2.0
+  - skill: theme-factory
+    repo: anthropics/skills
+    ref: main
+    path: skills/theme-factory
+    license: Apache-2.0
+  - skill: web-artifacts-builder
+    repo: anthropics/skills
+    ref: main
+    path: skills/web-artifacts-builder
+    license: Apache-2.0
+  - skill: webapp-testing
+    repo: anthropics/skills
+    ref: main
+    path: skills/webapp-testing
+    license: Apache-2.0
+  - skill: xlsx
+    repo: anthropics/skills
+    ref: main
+    path: skills/xlsx
+    license: Proprietary
+    note: 上游 LICENSE.txt 条款限制在 Anthropic 服务内使用，不再分发
+
+  # ---- phuryn/pm-skills：产品经理技能集（MIT） ------------------------------
+  - skill: value-proposition
+    repo: phuryn/pm-skills
+    ref: main
+    path: pm-product-strategy/skills/value-proposition
+    license: MIT
+  - skill: create-prd
+    repo: phuryn/pm-skills
+    ref: main
+    path: pm-execution/skills/create-prd
+    license: MIT
+
+  # ---- citrolabs/ego-lite：给 Agent 用的浏览器（MIT） -----------------------
+  - skill: ego-browser
+    repo: citrolabs/ego-lite
+    ref: main
+    path: skills/ego-browser
+    license: MIT
+    note: 收 SKILL.md、references/、scripts/install.sh、assets/；上游 learnings/ 是用户本机积累的页面工具，agents/ 是 Codex 平台绑定，均未收录
+
+  # ---- coreyhaines31/marketingskills：营销技能集（MIT） ---------------------
+  - skill: launch
+    repo: coreyhaines31/marketingskills
+    ref: main
+    path: skills/launch
+    license: MIT
+    note: 收的 SKILL.md 与 references/ 两个附件；上游 evals/ 未收录

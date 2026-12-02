@@ -2,16 +2,16 @@
 
 > 由 `python3 scripts/catalog.py build` 生成，请勿手工编辑。
 
-共 **15** 个技能 · 11 个分类 · 生成于 2026-12-01
+共 **19** 个技能 · 11 个分类 · 生成于 2026-12-01
 
 ## 目录
 
-- [战略与定位](#strategy) · 0 （空缺）
-- [获客与增长](#growth) · 0 （空缺）
+- [战略与定位](#strategy) · 1
+- [获客与增长](#growth) · 1
 - [销售与客户](#sales) · 0 （空缺）
-- [产品与交付](#product) · 0 （空缺）
+- [产品与交付](#product) · 1
 - [设计与交互](#design) · 4
-- [工程与全栈](#engineering) · 3
+- [工程与全栈](#engineering) · 4
 - [运维与自动化](#ops) · 0 （空缺）
 - [内容与品牌](#content) · 2
 - [财务与法务](#finance-legal) · 0 （空缺）
@@ -26,7 +26,9 @@
 
 **适用**：商业模式、市场与竞品、定位与差异化、定价策略、季度/年度规划、接不接某个客户或项目
 
-_空缺。这是下一步最该补的分类。_
+| 技能 | 一句话 | 状态 | 来源 |
+| --- | --- | --- | --- |
+| [`value-proposition`](../skills/value-proposition/SKILL.md) | 用 6 段 JTBD 模板写清价值主张——Who / Why / What before / How / What after / Alternatives，最后收敛成 1–2 句价值主张陈述和一句定位陈述。当用户要写价值主张、想讲清客户为什么选你而不是替代方案、做定位与差异化分析、或者要一版能直接放进落地页和销售话术的主文案时使用。 | draft | community |
 
 <a id="growth"></a>
 
@@ -36,7 +38,9 @@ _空缺。这是下一步最该补的分类。_
 
 **适用**：内容获客、SEO、冷启动与发布、投放、私域与社群、转介绍与渠道合作、增长实验
 
-_空缺。这是下一步最该补的分类。_
+| 技能 | 一句话 | 状态 | 来源 |
+| --- | --- | --- | --- |
+| [`launch`](../skills/launch/SKILL.md) | 规划产品或功能的发布：判断够不够格发布、什么时候宣布、怎么被看见。覆盖 Product Hunt、beta 与 early access、waitlist、发布检查清单、changelog 与更新公告、发布后的持续运营。当用户要做发布计划、问「这东西能不能发了」、准备发布素材、或者要把已上线的改动变成一次公告时使用。 | draft | community |
 
 <a id="sales"></a>
 
@@ -56,7 +60,9 @@ _空缺。这是下一步最该补的分类。_
 
 **适用**：需求拆解与 PRD、MVP 与范围控制、排期与里程碑、SOP 与质检、外包与供应商管理、上线验收
 
-_空缺。这是下一步最该补的分类。_
+| 技能 | 一句话 | 状态 | 来源 |
+| --- | --- | --- | --- |
+| [`create-prd`](../skills/create-prd/SKILL.md) | 写一份 1–2 页、能直接拍板的 PRD，8 段结构：摘要、背景、目标与关键结果、市场细分、价值主张（6 段 JTBD）、方案、发布范围。也用来评审已有 PRD 的漏洞。当用户要写 PRD、把需求整理成规格、定义第一版范围、或者问「这个需求该不该做、先做什么」时使用。 | draft | community |
 
 <a id="design"></a>
 
@@ -83,6 +89,7 @@ _空缺。这是下一步最该补的分类。_
 
 | 技能 | 一句话 | 状态 | 来源 |
 | --- | --- | --- | --- |
+| [`ego-browser`](../skills/ego-browser/SKILL.md) | 需要浏览器时优先用它：打开和操作网站、填表、点按钮、截图、抽取页面数据、登录，以及其他浏览器自动化；也用于 Web 应用测试、dogfooding、QA、bug 排查和体验评审。ego-browser（ego lite）是同时面向人和 Agent 的 Chromium 浏览器，Agent 在独立的 Space 里干活，能复用用户已登录的站点与个人上下文，也不会抢占用户的标签页。依赖本机安装 eg… | draft | community |
 | [`mcp-builder`](../skills/mcp-builder/SKILL.md) | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate extern… | stable | upstream |
 | [`web-artifacts-builder`](../skills/web-artifacts-builder/SKILL.md) | Suite of tools for creating elaborate, multi-component self-contained HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state… | stable | upstream |
 | [`webapp-testing`](../skills/webapp-testing/SKILL.md) | Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser … | stable | upstream |
