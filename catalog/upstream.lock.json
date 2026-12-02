@@ -1,6 +1,15 @@
 {
-  "checked_at": "2026-12-01",
+  "checked_at": "2026-12-19",
   "skills": {
+    "academy-guide": {
+      "commit": "0a64e398ec6bb34a494f0c347e8ccae53a862f8e",
+      "commit_date": "2026-08-18T16:02:05Z",
+      "local_sha": "3794116dfb8218e6",
+      "path": "skills/academy-guide",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-19"
+    },
     "algorithmic-art": {
       "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
       "commit_date": "2026-04-20T21:38:16Z",
@@ -19,6 +28,24 @@
       "repo": "anthropics/skills",
       "synced_at": "2026-12-01"
     },
+    "ci-cd-and-automation": {
+      "commit": "a05781556f8999e42ad884500053804720b4e568",
+      "commit_date": "2026-11-22T16:28:25Z",
+      "local_sha": "e8f9318e46637217",
+      "path": "skills/ci-cd-and-automation",
+      "ref": "main",
+      "repo": "addyosmani/agent-skills",
+      "synced_at": "2026-12-01"
+    },
+    "claude-api": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "commit_date": "2026-12-04T17:28:56Z",
+      "local_sha": "eb77515efd2d5680",
+      "path": "skills/claude-api",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-19"
+    },
     "create-prd": {
       "commit": "6058e29d604cb50a0650263ef6c52fb8492322e8",
       "commit_date": "2026-10-09T15:36:17Z",
@@ -28,6 +55,15 @@
       "repo": "phuryn/pm-skills",
       "synced_at": "2026-12-01"
     },
+    "discernment-nudge": {
+      "commit": "f379e5ad66e2febc1616cf8d6284666fecbe514e",
+      "commit_date": "2026-08-17T17:23:10Z",
+      "local_sha": "fad28dceb7d521b2",
+      "path": "skills/discernment-nudge",
+      "ref": "main",
+      "repo": "anthropics/skills",
+      "synced_at": "2026-12-19"
+    },
     "doc-coauthoring": {
       "commit": "00756142ab04c82a447693cf373c4e0c554d1005",
       "commit_date": "2025-12-04T17:01:46Z",
@@ -35,6 +71,15 @@
       "path": "skills/doc-coauthoring",
       "ref": "main",
       "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "documentation-and-adrs": {
+      "commit": "551c59cfddb6428be85364ba7588cf92c4c51448",
+      "commit_date": "2026-11-01T19:55:11Z",
+      "local_sha": "af57972fb8b87bbb",
+      "path": "skills/documentation-and-adrs",
+      "ref": "main",
+      "repo": "addyosmani/agent-skills",
       "synced_at": "2026-12-01"
     },
     "docx": {
@@ -64,6 +109,15 @@
       "repo": "anthropics/skills",
       "synced_at": "2026-12-01"
     },
+    "idea-refine": {
+      "commit": "24596abf8689b895737c5681a642682c66f58058",
+      "commit_date": "2026-10-23T22:58:10Z",
+      "local_sha": "4485641312698eae",
+      "path": "skills/idea-refine",
+      "ref": "main",
+      "repo": "addyosmani/agent-skills",
+      "synced_at": "2026-12-01"
+    },
     "internal-comms": {
       "commit": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
       "commit_date": "2026-04-20T21:38:16Z",
@@ -71,6 +125,15 @@
       "path": "skills/internal-comms",
       "ref": "main",
       "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "interview-me": {
+      "commit": "1d32b886c25d189b6dd6a455e76728bcaefb96b0",
+      "commit_date": "2026-08-19T18:22:16Z",
+      "local_sha": "8e5045671abe85b7",
+      "path": "skills/interview-me",
+      "ref": "main",
+      "repo": "addyosmani/agent-skills",
       "synced_at": "2026-12-01"
     },
     "launch": {
@@ -91,6 +154,15 @@
       "repo": "anthropics/skills",
       "synced_at": "2026-12-01"
     },
+    "observability-and-instrumentation": {
+      "commit": "c4efec801df9bfcc682ee5a877e5b04c14dbc118",
+      "commit_date": "2026-10-19T07:40:44Z",
+      "local_sha": "ba6875892da20ca0",
+      "path": "skills/observability-and-instrumentation",
+      "ref": "main",
+      "repo": "addyosmani/agent-skills",
+      "synced_at": "2026-12-01"
+    },
     "pdf": {
       "commit": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
       "commit_date": "2026-11-14T15:16:42Z",
@@ -100,6 +172,24 @@
       "repo": "anthropics/skills",
       "synced_at": "2026-12-01"
     },
+    "performance-optimization": {
+      "commit": "783c41e39c4fccd50be163af0f234339bcaf762d",
+      "commit_date": "2026-10-29T07:44:08Z",
+      "local_sha": "32c8c99144e4f593",
+      "path": "skills/performance-optimization",
+      "ref": "main",
+      "repo": "addyosmani/agent-skills",
+      "synced_at": "2026-12-01"
+    },
+    "planning-and-task-breakdown": {
+      "commit": "df50a6db5341ff9664ddf6b12715fef9ded5ebe0",
+      "commit_date": "2026-11-14T18:55:31Z",
+      "local_sha": "1e94ebd400d5d226",
+      "path": "skills/planning-and-task-breakdown",
+      "ref": "main",
+      "repo": "addyosmani/agent-skills",
+      "synced_at": "2026-12-01"
+    },
     "pptx": {
       "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
       "commit_date": "2026-11-16T14:22:47Z",
@@ -107,6 +197,24 @@
       "path": "skills/pptx",
       "ref": "main",
       "repo": "anthropics/skills",
+      "synced_at": "2026-12-01"
+    },
+    "security-and-hardening": {
+      "commit": "65021295f7e97abf8311bb9e8d3425b290240c29",
+      "commit_date": "2026-11-24T07:08:10Z",
+      "local_sha": "9a068ae386eaf4a3",
+      "path": "skills/security-and-hardening",
+      "ref": "main",
+      "repo": "addyosmani/agent-skills",
+      "synced_at": "2026-12-01"
+    },
+    "shipping-and-launch": {
+      "commit": "3d78ead590e6162e741ddb4efb3cc8e28aba10d9",
+      "commit_date": "2026-11-21T08:48:59Z",
+      "local_sha": "db98719aecbfeeb8",
+      "path": "skills/shipping-and-launch",
+      "ref": "main",
+      "repo": "addyosmani/agent-skills",
       "synced_at": "2026-12-01"
     },
     "skill-creator": {

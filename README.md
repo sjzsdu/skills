@@ -4,7 +4,7 @@
 
 一个技能就是一段可重复执行的流程，放在 `skills/<name>/SKILL.md`。格式遵循 [Agent Skills 规范](https://agentskills.io/specification)：工具只读 frontmatter 里的 `name` 和 `description` 决定要不要加载，正文按需读取。仓库根目录的 `SKILL.md` 把整库描述成一个技能，agent 读到它就知道库里有什么、哪个任务该用哪个技能、怎么加新的。
 
-当前收录 19 个技能，分属 11 个分类中的 8 个；sales、ops、finance-legal 仍空缺。
+当前收录 31 个技能，分属 11 个分类中的 9 个；sales、finance-legal 仍空缺。
 
 ## 快速开始
 
@@ -138,9 +138,9 @@ license: MIT
 
 本库原创部分（`bin/opc`、`scripts/catalog.py`、`catalog/`、根 `SKILL.md`、`AGENTS.md` 与各文档）以 MIT 许可，见 [`LICENSE`](./LICENSE)。
 
-`skills/` 下 19 个技能全部来自外部，登记在 [`catalog/upstream.yaml`](./catalog/upstream.yaml)：
+`skills/` 下 31 个技能全部来自外部，登记在 [`catalog/upstream.yaml`](./catalog/upstream.yaml)：
 
-- **anthropics/skills**（15 个）：14 个 Apache 2.0（含 docx / pdf / pptx / xlsx），全文见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md#apache-license-20)。doc-coauthoring 上游未附许可证。
+- **anthropics/skills**（18 个）：17 个 Apache 2.0（含 docx / pdf / pptx / xlsx、academy-guide、claude-api、discernment-nudge），全文见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md#apache-license-20)。doc-coauthoring 上游未附许可证。
 - **phuryn/pm-skills**（2 个：`value-proposition`、`create-prd`）、**coreyhaines31/marketingskills**（1 个：`launch`）、**citrolabs/ego-lite**（1 个：`ego-browser`）：MIT，署名与全文见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md#mit-license--收录的外部技能)。
 
 收录外部技能时必须保留原始许可证与署名。自建技能目前为 0。

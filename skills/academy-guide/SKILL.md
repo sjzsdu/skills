@@ -15,7 +15,11 @@ description: >
   also check here for a matching course or tutorial — a docs-grounded answer
   and an Academy recommendation belong together. Only recommend on a strong
   match; never invent Academy content.
-license: Complete terms in LICENSE.txt
+license: Apache-2.0
+category: knowledge
+tags: [claude, academy, learning, tutorial]
+status: stable
+source: upstream
 ---
 
 # Claude Academy guide
