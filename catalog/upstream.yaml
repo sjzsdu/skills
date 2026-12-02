@@ -124,3 +124,55 @@ sources:
     path: skills/launch
     license: MIT
     note: 收的 SKILL.md 与 references/ 两个附件；上游 evals/ 未收录
+
+  # ---- addyosmani/agent-skills：工程与产品流程技能集（MIT） -------------------
+  # 收的是「一人公司自己写代码、自己上线」这一段用得上的 9 个；
+  # 属于 coding agent 写作风格的那批（TDD、code review、simplification 等）未收录。
+  # 正文保持上游原文便于 diff，frontmatter 换成本库字段；
+  # 其中 idea-refine 的散落 md 已归位到 references/、脚本归位到 scripts/。
+  - skill: shipping-and-launch
+    repo: addyosmani/agent-skills
+    ref: main
+    path: skills/shipping-and-launch
+    license: MIT
+  - skill: observability-and-instrumentation
+    repo: addyosmani/agent-skills
+    ref: main
+    path: skills/observability-and-instrumentation
+    license: MIT
+  - skill: ci-cd-and-automation
+    repo: addyosmani/agent-skills
+    ref: main
+    path: skills/ci-cd-and-automation
+    license: MIT
+  - skill: security-and-hardening
+    repo: addyosmani/agent-skills
+    ref: main
+    path: skills/security-and-hardening
+    license: MIT
+  - skill: performance-optimization
+    repo: addyosmani/agent-skills
+    ref: main
+    path: skills/performance-optimization
+    license: MIT
+  - skill: documentation-and-adrs
+    repo: addyosmani/agent-skills
+    ref: main
+    path: skills/documentation-and-adrs
+    license: MIT
+  - skill: interview-me
+    repo: addyosmani/agent-skills
+    ref: main
+    path: skills/interview-me
+    license: MIT
+  - skill: idea-refine
+    repo: addyosmani/agent-skills
+    ref: main
+    path: skills/idea-refine
+    license: MIT
+    note: 上游的 examples.md / frameworks.md / refinement-criteria.md 已归位到 references/，脚本到 scripts/，正文引用路径同步改写
+  - skill: planning-and-task-breakdown
+    repo: addyosmani/agent-skills
+    ref: main
+    path: skills/planning-and-task-breakdown
+    license: MIT

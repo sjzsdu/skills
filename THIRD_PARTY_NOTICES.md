@@ -645,6 +645,7 @@ The following skills are derived from [anthropics/skills](https://github.com/ant
 - `launch` — 改编自 [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)，Copyright (c) 2025 Corey Haines
 - `value-proposition`、`create-prd` — 改编自 [phuryn/pm-skills](https://github.com/phuryn/pm-skills)，Copyright (c) 2026 Pawel Huryn
 - `ego-browser` — 摘自 [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) 的 `skills/ego-browser`，Copyright (c) 2026 CitroLabs
+- `shipping-and-launch`、`observability-and-instrumentation`、`ci-cd-and-automation`、`security-and-hardening`、`performance-optimization`、`documentation-and-adrs`、`interview-me`、`idea-refine`、`planning-and-task-breakdown` — 摘自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)，Copyright (c) 2025 Addy Osmani
 
 **License Text:**
 

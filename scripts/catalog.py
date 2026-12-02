@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -440,13 +441,37 @@ def dir_sha(path):
     return digest.hexdigest()[:16]
 
 
+_TOKEN_CACHE = []
+
+
+def github_token():
+    """GitHub API 令牌：环境变量优先，否则借用已登录的 gh CLI。
+
+    匿名调用每小时只有 60 次，28 个技能一轮就能耗光。
+    """
+    if _TOKEN_CACHE:
+        return _TOKEN_CACHE[0]
+    token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+    if not token:
+        try:
+            out = subprocess.run(
+                ["gh", "auth", "token"], capture_output=True, text=True, timeout=5
+            )
+            if out.returncode == 0:
+                token = out.stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            token = ""
+    _TOKEN_CACHE.append(token)
+    return token
+
+
 def gh_latest_commit(repo, path, ref="main"):
     """取上游某路径最近一次提交，返回 (sha, date)。"""
     url = "https://api.github.com/repos/{}/commits?path={}&sha={}&per_page=1".format(
         repo, urllib.parse.quote(path), urllib.parse.quote(ref or "main")
     )
     headers = {"User-Agent": "opc-skills-manager", "Accept": "application/vnd.github+json"}
-    token = os.environ.get("GITHUB_TOKEN")
+    token = github_token()
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
@@ -540,14 +565,17 @@ def cmd_sync(args):
     else:
         for name, old, new, when in changed:
             rec = next(r for r in upstream if r.get("skill") == name)
-            print(f"  有更新  {name:<22}{old[:12]} → {new[:12]}  ({when[:10]})")
+            print(f"  有更新  {name:<32}{old[:12]} → {new[:12]}  ({when[:10]})")
             print(f"          https://github.com/{rec['repo']}/commits/{rec.get('ref', 'main')}/{rec.get('path', name)}")
         for name, sha, when in fresh:
-            print(f"  新基线  {name:<22}{sha[:12]}  ({when[:10]})")
+            print(f"  新基线  {name:<32}{sha[:12]}  ({when[:10]})")
         for name, err in failed:
-            print(f"  取不到  {name:<22}{err}")
+            print(f"  取不到  {name:<32}{err}")
         if failed and any("403" in err or "rate limit" in err for _, err in failed):
-            print("          GitHub 匿名 API 每小时 60 次；设 GITHUB_TOKEN 环境变量可提到 5000 次。")
+            if github_token():
+                print("          令牌已限流或权限不足；确认 GITHUB_TOKEN 有效，或 gh auth login 换一个账号。")
+            else:
+                print("          匿名 API 每小时 60 次已用尽；gh auth login 后可直接复用 gh 令牌，或设 GITHUB_TOKEN。")
         print(
             f"\n有更新 {len(changed)} · 无变化 {len(same)} · 待建基线 {len(fresh)} · 取不到 {len(failed)}"
         )
